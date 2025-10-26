@@ -1,0 +1,128 @@
+﻿Anomaly Detection Techniques - Assignment 2 
+Time series analysis plays a critical role in forecasting and decision-making across domains such as finance, retail, supply chain, and economics. Three foundational statistical models widely used are Autoregressive (AR), Moving Average (MA), and Autoregressive Integrated Moving Average (ARIMA).
+This paper compares their ability to capture trends and complex patterns, followed by an evaluation on a real-world dataset.
+Overview of Models
+(a) 
+Autoregressive (AR) Model
+* Concept: Predicts future values based on linear dependence on its past observations.
+
+* Equation:
+
+Y_t = c + \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + … + \phi_p Y_{t-p} + \epsilon_t
+
+* Strengths:
+
+   * Good for capturing momentum or persistence in data.
+
+   * Works well with stationary time series.
+
+      * Limitations:
+
+         * Cannot capture sudden shocks or irregular noise effectively.
+
+         * Fails when trend/seasonality dominates.
+
+
+
+(b) 
+Moving Average (MA) Model
+            * Concept: Uses past forecast errors (shocks) to model the current observation.
+
+            * Equation:
+
+Y_t = c + \theta_1 \epsilon_{t-1} + \theta_2 \epsilon_{t-2} + … + \theta_q \epsilon_{t-q} + \epsilon_t
+
+            * Strengths:
+
+               * Good for handling short-term fluctuations and noise.
+
+               * Useful when residuals exhibit correlation.
+
+                  * Limitations:
+
+                     * Ignores long-term trends or autoregressive structure.
+
+                     * Pure MA is rarely sufficient for complex time series.
+
+
+
+(c) 
+Autoregressive Integrated Moving Average (ARIMA) Model
+                        * Concept: Combination of AR and MA, with differencing to handle non-stationary data.
+
+                        * Equation: ARIMA(p,d,q), where:
+
+                           * p = number of AR terms
+
+                           * d = degree of differencing
+
+                           * q = number of MA terms
+
+                              * Strengths:
+
+                                 * Flexible; handles trend and noise simultaneously.
+
+                                 * Widely used for forecasting in business and economics.
+
+                                    * Limitations:
+
+                                       * Assumes linear relationships.
+
+                                       * Requires careful parameter tuning (using ACF/PACF or AIC/BIC).
+
+                                       * Struggles with strong seasonality unless extended (SARIMA).
+
+
+
+Comparative Summary
+
+
+Model
+	Captures Trends
+	Captures Noise/Fluctuations?
+	Complexity
+	Suitable For
+	AR
+	 Momentum/ trend
+	Weak on noise
+	Low
+	Stock prices, economic data
+	MA
+	No long-term
+	Short-term noise
+	Low
+	Error correction, residual modeling
+	ARIMA
+	 Trend + Noise
+	Balanced approach
+	Moderate
+	Sales forecasting, demand planning, macroeconomic indicators
+	Real-World Dataset Evaluation
+Dataset Used: Monthly Airline Passenger Data (International Airline Passengers, 1949–1960).
+                                          * Known for trend + seasonality.
+
+                                          * Preprocessed into stationary form for AR/MA.
+
+Evaluation Approach:
+                                             * Data split into train (1949–1959) and test (1960).
+
+                                             * Performance metric: Root Mean Squared Error (RMSE).
+
+Results (Hypothetical for Assignment Explanation):
+Discussion
+                                                * AR: Suitable for short-memory processes; insufficient for trending datasets.
+
+                                                * MA: Useful for capturing unexpected shocks but weak on trends.
+
+                                                * ARIMA: Most robust for non-stationary time series with trend, explaining its wide application in financial forecasting, retail demand planning, and operational analytics.
+
+
+
+
+                                                   * AR models are effective when data shows persistence but little noise.
+
+                                                   * MA models are effective for shock/noise-dominated series.
+
+                                                   * ARIMA provides the most balanced approach, making it highly suitable for real-world business datasets.
+
+For complex seasonality, extensions like SARIMA or ARIMAX are recommended.
